@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>英伦玫瑰 · K歌之夜邀请函</title>
+    <!-- 可爱英伦风字体：手写标题 + 古典正文 -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1e2a3e;  /* 深夜蓝，仿佛KTV包厢氛围 */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 215, 0, 0.1) 8px, transparent 8px),
+                radial-gradient(circle at 90% 75%, rgba(178, 34, 52, 0.1) 12px, transparent 12px),
+                linear-gradient(145deg, rgba(10, 49, 97, 0.5) 0%, rgba(0, 0, 0, 0.3) 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            position: relative;
+        }
+
+        /* 仿苏格兰格纹 · 低调英伦衬底 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(180, 40, 60, 0.08) 0px, rgba(180, 40, 60, 0.08) 2px, transparent 2px, transparent 12px),
+                repeating-linear-gradient(135deg, rgba(30, 70, 130, 0.06) 0px, rgba(30, 70, 130, 0.06) 2px, transparent 2px, transparent 12px),
+                repeating-linear-gradient(0deg, rgba(255, 215, 0, 0.02) 0px, rgba(255, 215, 0, 0.02) 1px, transparent 1px, transparent 20px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .invitation-card {
+            max-width: 880px;
+            width: 100%;
+            background: #fffef9;   /* 温润奶油白 */
+            border-radius: 48px 48px 48px 48px;
+            box-shadow: 
+                0 20px 35px -8px rgba(0, 0, 0, 0.25),
+                0 0 0 2px rgba(255, 255, 255, 0.8),
+                0 0 0 6px #b22234,    /* 英国国旗红 · 细框 */
+                0 0 0 12px #f8f4e9;    /* 浅奶油色外框，增加层次 */
+            padding: 2.5rem 2.2rem;
+            position: relative;
+            z-index: 2;
+            transition: all 0.2s ease;
+            border: 1px solid #0a3161; /* 海军蓝细边 */
+        }
+
+        /* 米字旗装饰角 — 可爱手绘感，加入音符麦克风 */
+        .corner-flag {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.6;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+            z-index: 3;
+        }
+
+        .corner-flag.left {
+            top: 12px;
+            left: 16px;
+            transform: rotate(-8deg);
+        }
+
+        .corner-flag.right {
+            bottom: 12px;
+            right: 16px;
+            transform: rotate(12deg);
+        }
+
+        /* 标题区 — 皇家手写体，改为K歌主题 */
+        .invitation-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .invitation-header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            font-weight: 500;
+            color: #0a3161;     /* 皇家蓝 */
+            letter-spacing: 2px;
+            margin-bottom: 0.2rem;
+            text-shadow: 2px 2px 0 rgba(200, 60, 80, 0.1);
+            line-height: 1.1;
+        }
+
+        .invitation-header h1 span {
+            display: inline-block;
+            transform: scale(-1, 1);
+            font-size: 3.2rem;
+            color: #b22234;
+            margin: 0 0.2rem;
+        }
+
+        .subhead {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #b2675a;
+            background: #fceaea;
+            display: inline-block;
+            padding: 0.3rem 1.8rem;
+            border-radius: 40px;
+            letter-spacing: 2px;
+            border: 1px dashed #b22234;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-top: 0.2rem;
+            font-family: 'Cormorant Garamond', serif;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            word-spacing: 4px;
+        }
+
+        /* 正式邀请内容 — 古典优雅，更新为KTV细节 */
+        .invitation-body {
+            text-align: center;
+            margin: 2rem 0 1.2rem 0;
+            color: #1e2a3e;
+            border-top: 2px solid #e5d9cc;
+            border-bottom: 2px solid #e5d9cc;
+            padding: 1.8rem 0.5rem;
+            background: rgba(255, 245, 240, 0.3);
+            border-radius: 20px;
+        }
+
+        .salutation {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #b22234;
+            font-family: 'Great Vibes', cursive;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .invite-text {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            font-weight: 500;
+            color: #1e2a3e;
+        }
+
+        .invite-text strong {
+            color: #0a3161;
+            font-weight: 700;
+            border-bottom: 2px dotted #b22234;
+            padding-bottom: 2px;
+        }
+
+        /* 突出被邀请人姓名 */
+        .guest-name {
+            font-size: 1.9rem;
+            font-family: 'Great Vibes', cursive;
+            color: #b22234;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 0.5rem 0;
+            border: 1px solid #0a3161;
+            box-shadow: 0 2px 0 #0a3161;
+        }
+
+        .details {
+            margin: 2rem 0 0.8rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f4f0eb;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(10, 49, 97, 0.2);
+            box-shadow: 0 2px 0 #0a3161;
+        }
+
+        .detail-item span {
+            font-size: 1.8rem;
+        }
+
+        .dress-code {
+            margin-top: 1rem;
+            font-style: italic;
+            background: #fef1e6;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            color: #7a4e4a;
+            font-size: 1.1rem;
+            border-left: 5px solid #b22234;
+            display: inline-block;
+        }
+
+        .rspv {
+            margin: 1.8rem 0 0.5rem;
+            font-weight: 600;
+            color: #0a3161;
+            background: #fff2d7;
+            padding: 0.6rem 1.8rem;
+            border-radius: 12px;
+            border: 2px solid #b22234;
+            display: inline-block;
+            font-size: 1.1rem;
+        }
+
+        /* ——— 英伦小互动区，融入K歌元素 ——— */
+        .interaction-zone {
+            margin-top: 2.5rem;
+            background: #faf5ef;
+            padding: 1.8rem 1.2rem 1.5rem;
+            border-radius: 36px;
+            box-shadow: inset 0 -3px 0 rgba(178, 34, 52, 0.2), inset 0 2px 10px rgba(255,255,255,0.8);
+            border: 1px solid #dbbc9e;
+        }
+
+        .feedback-area {
+            background: #ffffff;
+            border-radius: 60px 60px 60px 20px;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 2rem;
+            border: 2px solid #0a3161;
+            box-shadow: 6px 6px 0 #b22234, 0 6px 15px rgba(0,0,0,0.1);
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e2a3e;
+            font-size: 1.3rem;
+            font-weight: 500;
+            font-style: normal;
+            transition: all 0.2s ease;
+            word-break: break-word;
+            text-align: center;
+            background: linear-gradient(145deg, #fffcf5, #fff9f0);
+        }
+
+        .feedback-area i {
+            font-size: 1.8rem;
+            margin-right: 12px;
+        }
+
+        .icons-title {
+            font-size: 1.2rem;
+            color: #7a4e4a;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            border-bottom: 1px dashed #b22234;
+            padding-bottom: 0.6rem;
+        }
+
+        .icon-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.2rem 2rem;
+        }
+
+        .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.2s;
+            filter: drop-shadow(0 6px 0 rgba(10,49,97,0.2));
+            padding: 0.5rem 0.2rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            min-width: 85px;
+        }
+
+        .icon-item:hover {
+            transform: translateY(-6px);
+            filter: drop-shadow(0 10px 0 rgba(178,34,52,0.25));
+        }
+
+        .icon-item:active {
+            transform: translateY(2px);
+            filter: drop-shadow(0 3px 0 #0a3161);
+        }
+
+        .icon-emoji {
+            font-size: 3rem;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+            background: white;
+            padding: 0.3rem;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #0a3161;
+            box-shadow: 0 0 0 3px #fffaec, 0 6px 0 #7a4e4a;
+            transition: all 0.1s;
+        }
+
+        .icon-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0a3161;
+            background: #ffe9d4;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            margin-top: 6px;
+            border: 1px solid #b22234;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-charm {
+            margin-top: 1.8rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 1.2rem;
+            color: #b22234;
+            opacity: 0.7;
+        }
+
+        /* 响应式优化 */
+        @media (max-width: 600px) {
+            .invitation-card { padding: 1.8rem 1.2rem; border-width: 4px 4px 8px 4px; }
+            .invitation-header h1 { font-size: 2.8rem; }
+            .details { flex-direction: column; gap: 0.7rem; align-items: center; }
+            .icon-emoji { width: 70px; height: 70px; font-size: 2.6rem; }
+            .icon-grid { gap: 0.8rem; }
+        }
+
+        .clip-decoration {
+            position: absolute;
+            top: -10px; right: 20px;
+            font-size: 2.8rem;
+            transform: rotate(15deg);
+            color: #b22234;
+            opacity: 0.4;
+            z-index: 5;
+        }
+
+        @media (max-width: 420px) {
+            .invitation-header h1 { font-size: 2.2rem; }
+            .icon-emoji { width: 65px; height: 65px; font-size: 2.2rem; }
+            .feedback-area { font-size: 1.1rem; padding: 0.9rem; }
+        }
+
+        .invitation-card {
+            background-image: radial-gradient(circle at 10px 10px, #e2dcd2 2px, transparent 2px), radial-gradient(circle at 90% 95%, #e2dcd2 2px, transparent 2px);
+            background-size: 20px 20px, 30px 30px;
+            background-position: 0 0, 0 0;
+            background-repeat: no-repeat, no-repeat;
+        }
+
+        .footer-charm span {
+            animation: wiggle 2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes wiggle {
+            0%,100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        /* 手写签名区 */
+        .royal-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.4rem;
+            color: #0a3161;
+            margin-top: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation-card">
+        <!-- 可爱英伦小旗角，加入麦克风与音符 -->
+        <div class="corner-flag left">🇬🇧🎤</div>
+        <div class="corner-flag right">🎵👑</div>
+        
+        <!-- 模拟手绘回形针，增加俏皮感 -->
+        <div class="clip-decoration">📎🇬🇧</div>
+
+        <!-- 邀请函头部，改为KTV主题 -->
+        <div class="invitation-header">
+            <h1>
+                <span>🎤</span> The Royal Karaoke <span>🎵</span>
+            </h1>
+            <div class="subhead">
+                🏷️  By appointment of Her Majesty's Pop Star  🏷️
+            </div>
+        </div>
+
+        <!-- 正式邀请正文 — 被邀请人：张思源，活动：KTV，时间：2026年2月13日 -->
+        <div class="invitation-body">
+            <div class="salutation">
+                🎶  You are cordially invited  🎶
+            </div>
+            <div class="invite-text">
+                <br>
+                We request the pleasure of <br>
+                <span class="guest-name">✨ Siyuan Zhang  ✨</span><br>
+                at a very special<br>
+                <strong style="font-size:1.6rem; font-family:'Great Vibes';">KTV Singing Party</strong><br>
+                to celebrate the warmth of winter with pop classics.
+            </div>
+            
+            <div class="details">
+                <div class="detail-item">
+                    <span>📅</span> Friday, 13th February 2026
+                </div>
+                <div class="detail-item">
+                    <span>⏰</span> 3:00 pm – 6:00 pm
+                </div>
+                <div class="detail-item">
+                    <span>📍</span> The Equator KTV, Railway Station
+                </div>
+            </div>
+            
+            <div class="dress-code">
+                🎤 Dress code: McDonald's Customizable Meal 👑
+            </div>
+            
+            <div class="rspv">
+                ✉️  RSVP by 13th February 2026 to Hanghang  ✉️<br>
+                <span style="font-size:0.9rem; color:#7a4e4a;">( or text +86 15139821361 )</span>
+            </div>
+        </div>
+
+        <!-- ========= 可爱互动区域：英伦元素混合KTV彩蛋 ========= -->
+        <div class="interaction-zone">
+            <!-- 反馈消息气泡，默认显示KTV互动邀请 -->
+            <div class="feedback-area" id="interactiveFeedback">
+                <span style="font-size:2rem; margin-right:10px;">🎤</span> 
+                “Click a British icon for a karaoke surprise!”
+            </div>
+
+            <div class="icons-title">
+                <span>🇬🇧🎶</span>  LITTLE BRITISH CHARMS  <span>🎤🚂</span>
+            </div>
+
+            <!-- 图标网格，六个经典英伦元素 + KTV化反馈 -->
+            <div class="icon-grid">
+                <!-- 双层巴士 🚌 + 唱歌彩蛋 -->
+                <div class="icon-item" data-message="All aboard! The double-decker will take us straight to The Singing Rose KTV! 🚌🎤" data-emoji="🚌">
+                    <div class="icon-emoji">🚌</div>
+                    <span class="icon-label">ROUTE 15</span>
+                </div>
+                <!-- 红色电话亭 ☎️ + 点歌热线 -->
+                <div class="icon-item" data-message="Ring ring! Dial 'K-A-R-A-O-K-E' to request your favourite British hit! ☎️🎶" data-emoji="☎️">
+                    <div class="icon-emoji">☎️</div>
+                    <span class="icon-label">SONG HOTLINE</span>
+                </div>
+                <!-- 皇家邮筒 📮 + 歌单邮寄 -->
+                <div class="icon-item" data-message="Post your song wishlist! Royal Mail delivers it straight to the DJ. 📮📬" data-emoji="📮">
+                    <div class="icon-emoji">📮</div>
+                    <span class="icon-label">ROYAL MAIL</span>
+                </div>
+                <!-- 帕丁顿熊/泰迪熊 🧸 + 熊的拿手曲目 -->
+                <div class="icon-item" data-message="Paddington sings 'Marmalade Boogie'! Join him for a duet! 🧸🍊🎤" data-emoji="🧸">
+                    <div class="icon-emoji">🧸</div>
+                    <span class="icon-label">TEDDY BEAR</span>
+                </div>
+                <!-- 茶杯与碟 🍵 -> 改为麦克风+茶杯（KTV茶歇） -->
+                <div class="icon-item" data-message="Earl Grey tea to soothe your voice between songs! 🍵🎤" data-emoji="🍵">
+                    <div class="icon-emoji">🍵</div>
+                    <span class="icon-label">TEA BREAK</span>
+                </div>
+                <!-- 皇冠 👑 + 歌王加冕 -->
+                <div class="icon-item" data-message="You're the karaoke king/queen! Wear this crown while singing! 👑🎤✨" data-emoji="👑">
+                    <div class="icon-emoji">👑</div>
+                    <span class="icon-label">ROYAL CROWN</span>
+                </div>
+            </div>
+
+            <!-- 额外装饰，加入音符与KTV元素 -->
+            <div class="footer-charm">
+                <span>🎶</span>  ·  LONDON  ·  🎤  ·  KARAOKE  ·  <span>🎶</span>
+            </div>
+        </div>
+        
+        <!-- 底端正式致谢，加入被邀请人专属祝福 -->
+        <div style="text-align: center; margin-top: 1.5rem; color: #6b4b3e; font-size: 1rem; border-top: 1px solid #e5d9cc; padding-top: 1.2rem;">
+            <span>☖ We look forward to hearing you sing, Siyuan Zhang! ☗</span><br>
+            <span class="royal-signature">💂‍♀️ Yours faithfully, The Palace Chamber 💂‍♀️</span>
+            <span style="font-size:0.9rem; display:block; margin-top:0.5rem;">🐻  Paddington will bring his own marmalade microphone  🐻</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            const feedbackDiv = document.getElementById('interactiveFeedback');
+            const iconItems = document.querySelectorAll('.icon-item');
+
+            // 默认消息改为KTV风格
+            const DEFAULT_MESSAGE = `🎤 “Click a British icon for a karaoke surprise!”`;
+
+            let lastMessage = DEFAULT_MESSAGE;
+
+            feedbackDiv.innerHTML = DEFAULT_MESSAGE;
+
+            iconItems.forEach(item => {
+                // 点击事件
+                item.addEventListener('click', function(e) {
+                    let customMsg = this.dataset.message;
+                    let emojiIcon = this.dataset.emoji || '🇬🇧';
+                    
+                    if (customMsg) {
+                        feedbackDiv.innerHTML = `<span style="font-size:2rem; margin-right:10px;">${emojiIcon}</span> ${customMsg}`;
+                        lastMessage = `<span style="font-size:2rem; margin-right:10px;">${emojiIcon}</span> ${customMsg}`;
+                    } else {
+                        feedbackDiv.innerHTML = `<span style="font-size:2rem;">🎤</span> Cheers! You've unlocked a secret karaoke track!`;
+                        lastMessage = `<span style="font-size:2rem;">🎤</span> Cheers! You've unlocked a secret karaoke track!`;
+                    }
+
+                    // 开心动画
+                    feedbackDiv.style.transform = 'scale(0.98)';
+                    setTimeout(() => { feedbackDiv.style.transform = 'scale(1)'; }, 120);
+                });
+
+                // 悬停预览
+                item.addEventListener('mouseenter', function(e) {
+                    let hoverMsg = this.dataset.message;
+                    let hoverEmoji = this.dataset.emoji || '🇬🇧';
+                    let shortHover = `✨ Try me: ` + (hoverMsg ? hoverMsg.substring(0, 25) : 'Karaoke time') + '… ✨';
+                    feedbackDiv.innerHTML = `<span style="font-size:2rem; margin-right:10px;">${hoverEmoji}</span> ${shortHover}`;
+                });
+
+                // 移出恢复上次点击/默认
+                item.addEventListener('mouseleave', function(e) {
+                    feedbackDiv.innerHTML = lastMessage;
+                });
+            });
+
+            // 双击彩蛋：KTV特别版
+            const card = document.querySelector('.invitation-card');
+            card.addEventListener('dblclick', function(e) {
+                feedbackDiv.innerHTML = `<span style="font-size:2.2rem;">🇬🇧👑🎤</span> “God save the King … and our stunning karaoke voices!”`;
+                lastMessage = `<span style="font-size:2.2rem;">🇬🇧👑🎤</span> “God save the King … and our stunning karaoke voices!”`;
+                feedbackDiv.style.backgroundColor = '#fff4e6';
+                setTimeout(() => { feedbackDiv.style.backgroundColor = ''; }, 300);
+            });
+
+            // 初始lastMessage
+            lastMessage = DEFAULT_MESSAGE;
+        })();
+    </script>
+</body>
+</html>
